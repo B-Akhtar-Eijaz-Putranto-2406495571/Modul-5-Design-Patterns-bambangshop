@@ -77,7 +77,11 @@ This is the place for you to write reflections:
 ### Mandatory (Publisher) Reflections
 
 #### Reflection Publisher-1
+1. Di kasus bambangshop ini, menggunakan satu struct sudah cukup karena dalam pattern standar, inteface digunakan karena aplikasi mungkin memiliki berbagai class internal yang berbeda. Pada bambangshop semua subscriber pada dasarnya adlaah aplikasi eksternal (receiver app) yang memiliki fungsi yang sama yaitu menerima notifikasi, sehingga tidak diperlukan interface untuk membedakan jenis subscriber.
 
+2.  Menggunakan DashMap sangat diperlukan untuk menyimpan kumpulan subscriber ini, karena dengan menggunakan url sebagai key, kita dapat dengan mudah mengakses, menambahkan, atau menghapus subscriber berdasarkan url mereka. Jika menggunakan Vec, kita harus melakukan iterasi untuk mencari subscriber yang sesuai, yang dapat menjadi tidak efisien terutama jika jumlah subscriber cukup besar. Dengan DashMap, operasi pencarian, penambahan, dan penghapusan dapat dilakukan dalam waktu konstan sehingga meningkatkan performa aplikasi secara keseluruhan.
+
+3. Kita masih membutuhkan DashMap karena meskipun kita menggunakan Singleton Pattern untuk memastikan hanya ada satu instance dari repository, kita tetap perlu memastikan bahwa akses ke data di dalam repository tersebut aman ketika diakses oleh banyak thread secara bersamaan. DashMap menyediakan mekanisme untuk mengelola akses concurrent dengan cara yang efisien, sehingga kita tidak perlu khawatir tentang masalah sinkronisasi yang mungkin muncul jika kita hanya menggunakan struktur data biasa tanpa perlindungan thread.
 #### Reflection Publisher-2
 
 #### Reflection Publisher-3
