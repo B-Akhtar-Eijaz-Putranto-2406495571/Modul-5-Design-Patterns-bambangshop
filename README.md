@@ -92,3 +92,14 @@ This is the place for you to write reflections:
     -   **Collection**: kita bisa mengelompokkan request yang berkaitan dalam satu collection sehingga lebih terorganisir dan mudah diakses.
     -   **Testing**: kita bisa menulis script untuk melakukan testing otomatis pada response yang diterima, seperti memeriksa status code, response time, atau isi dari response itu sendiri.
 #### Reflection Publisher-3
+1. Dalam kasus ini, kita menggunakan variasi Push Model. Ketika membuat sebuah objek Notifikasi yang berisi data lengkap, aplikasi utama akan push seluruh payload data tersebut secara langsung ke masing-masing subscriber melalui HTTP POST request dalam funsgi update(). Dengan cara ini, setiap subscriber akan menerima informasi lengkap tentang notifikasi yang terjadi tanpa perlu melakukan request tambahan untuk mendapatkan detailnya.
+
+2. Kelebihan dan kekurangan jika menggunakan Pull Model antara lain:
+    -   Kelebihan:
+        -   Subscriber memiliki kontrol kapan mereka ingin mengambil data, sehingga dapat mengurangi beban pada server jika subscriber tidak membutuhkan data terbaru
+        -   Lebih mudah untuk mengelola beban pada server karena hanya akan merespon ketika ada permintaan dari subscriber
+    -   Kekurangan:
+        -   Subscriber mungkin tidak mendapatkan informasi terbaru secara real-time karena mereka harus secara aktif melakukan request untuk mendapatkan data terbaru
+        -   Dapat menyebabkan latensi dalam komunikasi antara publisher dan subscriber karena adanya delay antara saat notifikasi terjadi dan saat subscriber melakukan request untuk mendapatkan data tersebut
+
+3. Jika kita tidak menggunakan multi-threading dalam proses notifikasi, maka setiap kali ada notifikasi yang harus dikirim ke subscriber, aplikasi utama akan terblokir sampai semua notifikasi tersebut berhasil dikirim. Hal ini berarti bahwa selama proses pengiriman notifikasi berlangsung, aplikasi tidak dapat merespon request lain atau melakukan operasi lain yang mungkin diperlukan. Akibatnya, jika ada banyak subscriber atau jika proses pengiriman notifikasi memakan waktu lama, maka aplikasi bisa menjadi sangat lambat atau bahkan tidak responsif, yang akan berdampak negatif pada pengalaman pengguna.
